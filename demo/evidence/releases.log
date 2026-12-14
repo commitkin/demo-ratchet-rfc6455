@@ -1,0 +1,66 @@
+Supplementary local release checks, separate from Commitkin's source comparison
+Linux x86-64, PHP 8.5.13, Composer 2.11.3, networking disabled during tests
+Mounted each unpacked Packagist distribution read-only over vendor/guzzlehttp/psr7
+in the same installed consumer. Composer metadata retained the original lock.
+Each ZIP reference matched its upstream tag. The first hash is the downloaded ZIP,
+the second the installed MessageTrait. These checks compare runtime code only.
+Command vendor/bin/phpunit --do-not-cache-result --filter testNoUpgradeRequested tests/unit/Handshake/ServerNegotiatorTest.php
+
+2.13.7 https://api.github.com/repos/guzzle/psr7/zipball/efbd6638fa19e42cefbe89ed4f3467ed473991bb
+d3e075ca98afb1a1283759897f3a4a9c58d5b58c83f126dd4cf97d0b6b76e7f0  dist/2.13.7.zip
+f4a0c80da0c72100ef6e71acccf59a5abec2783024f65da52407e73396bff6cb  vendor/guzzlehttp/psr7/src/MessageTrait.php
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.033, Memory: 6.00 MB
+
+OK (1 test, 6 assertions)
+3.0.0 https://api.github.com/repos/guzzle/psr7/zipball/b094ded77ee97a6027ad6cf0e8c7b9f88381814c
+d5ccace8e214eea22017a4ad2664ff4d6670b2be7631ebb9245c28af5ba6f438  dist/3.0.0.zip
+e20a5f5b1f5fccbf6e5dc213db9393f5467ba8533ff163234814b1c8294a56b4  vendor/guzzlehttp/psr7/src/MessageTrait.php
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+E                                                                   1 / 1 (100%)
+
+Time: 00:00.038, Memory: 6.00 MB
+
+There was 1 error:
+
+1) Ratchet\RFC6455\Test\Unit\Handshake\ServerNegotiatorTest::testNoUpgradeRequested
+InvalidArgumentException: Header value must be a string or array of strings but int provided.
+
+/app/vendor/guzzlehttp/psr7/src/MessageTrait.php:217
+/app/vendor/guzzlehttp/psr7/src/MessageTrait.php:215
+/app/vendor/guzzlehttp/psr7/src/MessageTrait.php:193
+/app/vendor/guzzlehttp/psr7/src/MessageTrait.php:81
+/app/src/Handshake/ServerNegotiator.php:82
+/app/tests/unit/Handshake/ServerNegotiatorTest.php:34
+
+ERRORS!
+Tests: 1, Assertions: 0, Errors: 1.
+PHPUnit exit 2
+3.1.0 https://api.github.com/repos/guzzle/psr7/zipball/a3059ba1a84c9139c4ae03cf0f45bea276c97c74
+8e45b0ed2ef6683990aa0db3b874be1d0e7ab10a9a33087ab37e4082a634b801  dist/3.1.0.zip
+263f30af62425b322a567996df27ba5d5673273087979760c3a3128c11622da8  vendor/guzzlehttp/psr7/src/MessageTrait.php
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+E                                                                   1 / 1 (100%)
+
+Time: 00:00.057, Memory: 6.00 MB
+
+There was 1 error:
+
+1) Ratchet\RFC6455\Test\Unit\Handshake\ServerNegotiatorTest::testNoUpgradeRequested
+InvalidArgumentException: Header value must be a string or array of strings but int provided.
+
+/app/vendor/guzzlehttp/psr7/src/MessageTrait.php:217
+/app/vendor/guzzlehttp/psr7/src/MessageTrait.php:215
+/app/vendor/guzzlehttp/psr7/src/MessageTrait.php:193
+/app/vendor/guzzlehttp/psr7/src/MessageTrait.php:81
+/app/src/Handshake/ServerNegotiator.php:82
+/app/tests/unit/Handshake/ServerNegotiatorTest.php:34
+
+ERRORS!
+Tests: 1, Assertions: 0, Errors: 1.
+PHPUnit exit 2

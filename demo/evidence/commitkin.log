@@ -1,0 +1,76 @@
+Production Commitkin App 2043789, check 151626810247
+https://github.com/commitkin/demo-guzzle-psr7/pull/1/checks?check_run_id=151626810247
+A consumer passed on the base and produced a repeatable test or compiler failure on the proposed merge.
+Comparison 01a27470-9785-79ad-80db-c85154cf9624
+Base a61f4fca1ae85337cf2582a9f384ea7af52f14d4 from guzzle/psr7 35359dd2391ac60d7ddd5164ceca1a644d62f5b2
+Head ba07ce153ff9b304a55e17bd0a9587b8ac9dc35b from guzzle/psr7 494cb5ff6117e569fbcefa4d9945b75367de3200
+Proposed merge 0894059a47b96e3fde3496894421424e3b96d27f (same tree as head)
+Consumer commitkin/demo-ratchet-rfc6455 0dc429e2c7c0306e5ab8b3ca4cc36d333a387037
+Execution 01a27470-979a-7bf6-a521-cf5e31894419
+https://github.com/commitkin/demo-ratchet-rfc6455/actions/runs/49281964584
+Linux x86-64, PHP 8.5.13, Composer 2.11.3, isolated offline attempts
+Command vendor/bin/phpunit --filter testNoUpgradeRequested tests/unit/Handshake/ServerNegotiatorTest.php
+The runner applies the locked 3.6.1 label to unversioned snapshots. The ZIP hashes identify the builds.
+Package-to-result excerpts in order. Removed job and time prefixes and trailing whitespace.
+
+Base
+COMMITKIN_PACKAGE {"artifact":"2d2a3766766218af1af15e9b7a17ddd22326d403c4adade27bec46c008801fc0","installed":"2d2a3766766218af1af15e9b7a17ddd22326d403c4adade27bec46c008801fc0","selected_version":"3.6.1","dependencies":"bee626e18466082319ead61e8f809085108a0fa4269a28f38a8184ca2b415bb5"}
+COMMITKIN_TEST_START
+| PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+|
+| .                                                                   1 / 1 (100%)
+|
+| Time: 00:00.005, Memory: 6.00 MB
+|
+| OK (1 test, 6 assertions)
+COMMITKIN_RESULTS {"passed":1,"failures":[]}
+
+Proposed merge
+COMMITKIN_PACKAGE {"artifact":"afab8bb00afe3ba144d7702a479b5906216e75339d687f70a7c638164a1691bc","installed":"afab8bb00afe3ba144d7702a479b5906216e75339d687f70a7c638164a1691bc","selected_version":"3.6.1","dependencies":"bee626e18466082319ead61e8f809085108a0fa4269a28f38a8184ca2b415bb5"}
+COMMITKIN_TEST_START
+| PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+|
+| E                                                                   1 / 1 (100%)
+|
+| Time: 00:00.007, Memory: 6.00 MB
+|
+| There was 1 error:
+|
+| 1) Ratchet\RFC6455\Test\Unit\Handshake\ServerNegotiatorTest::testNoUpgradeRequested
+| InvalidArgumentException: Header value must be a string or array of strings but integer provided.
+|
+| /work/vendor/guzzlehttp/psr7/src/MessageTrait.php:213
+| /work/vendor/guzzlehttp/psr7/src/MessageTrait.php:211
+| /work/vendor/guzzlehttp/psr7/src/MessageTrait.php:189
+| /work/vendor/guzzlehttp/psr7/src/MessageTrait.php:81
+| /work/src/Handshake/ServerNegotiator.php:82
+| /work/tests/unit/Handshake/ServerNegotiatorTest.php:34
+|
+| ERRORS!
+| Tests: 1, Assertions: 0, Errors: 1.
+COMMITKIN_RESULTS {"passed":0,"failures":["Ratchet\\RFC6455\\Test\\Unit\\Handshake\\ServerNegotiatorTest::testNoUpgradeRequested Ratchet\\RFC6455\\Test\\Unit\\Handshake\\ServerNegotiatorTest::testNoUpgradeRequested\nInvalidArgumentException: Header value must be a string or array of strings but integer provided.\n\n\/work\/vendor\/guzzlehttp\/psr7\/src\/MessageTrait.php:213\n\/work\/vendor\/guzzlehttp\/psr7\/src\/MessageTrait.php:211\n\/work\/vendor\/guzzlehttp\/psr7\/src\/MessageTrait.php:189\n\/work\/vendor\/guzzlehttp\/psr7\/src\/MessageTrait.php:81\n\/work\/src\/Handshake\/ServerNegotiator.php:82\n\/work\/tests\/unit\/Handshake\/ServerNegotiatorTest.php:34"]}
+
+Fresh retry
+COMMITKIN_PACKAGE {"artifact":"afab8bb00afe3ba144d7702a479b5906216e75339d687f70a7c638164a1691bc","installed":"afab8bb00afe3ba144d7702a479b5906216e75339d687f70a7c638164a1691bc","selected_version":"3.6.1","dependencies":"bee626e18466082319ead61e8f809085108a0fa4269a28f38a8184ca2b415bb5"}
+COMMITKIN_TEST_START
+| PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+|
+| E                                                                   1 / 1 (100%)
+|
+| Time: 00:00.008, Memory: 6.00 MB
+|
+| There was 1 error:
+|
+| 1) Ratchet\RFC6455\Test\Unit\Handshake\ServerNegotiatorTest::testNoUpgradeRequested
+| InvalidArgumentException: Header value must be a string or array of strings but integer provided.
+|
+| /work/vendor/guzzlehttp/psr7/src/MessageTrait.php:213
+| /work/vendor/guzzlehttp/psr7/src/MessageTrait.php:211
+| /work/vendor/guzzlehttp/psr7/src/MessageTrait.php:189
+| /work/vendor/guzzlehttp/psr7/src/MessageTrait.php:81
+| /work/src/Handshake/ServerNegotiator.php:82
+| /work/tests/unit/Handshake/ServerNegotiatorTest.php:34
+|
+| ERRORS!
+| Tests: 1, Assertions: 0, Errors: 1.
+COMMITKIN_RESULTS {"passed":0,"failures":["Ratchet\\RFC6455\\Test\\Unit\\Handshake\\ServerNegotiatorTest::testNoUpgradeRequested Ratchet\\RFC6455\\Test\\Unit\\Handshake\\ServerNegotiatorTest::testNoUpgradeRequested\nInvalidArgumentException: Header value must be a string or array of strings but integer provided.\n\n\/work\/vendor\/guzzlehttp\/psr7\/src\/MessageTrait.php:213\n\/work\/vendor\/guzzlehttp\/psr7\/src\/MessageTrait.php:211\n\/work\/vendor\/guzzlehttp\/psr7\/src\/MessageTrait.php:189\n\/work\/vendor\/guzzlehttp\/psr7\/src\/MessageTrait.php:81\n\/work\/src\/Handshake\/ServerNegotiator.php:82\n\/work\/tests\/unit\/Handshake\/ServerNegotiatorTest.php:34"]}

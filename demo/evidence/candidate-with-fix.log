@@ -1,0 +1,94 @@
+Separate local offline control, Linux x86-64, PHP 8.5.13, Composer 2.11.3
+Commitkin runner/assets/composer_suite.php, test composer.lock guzzlehttp/psr7
+Rebuilt the proposed merge 0894059a47b96e3fde3496894421424e3b96d27f with the runner's build mode.
+The artifact and dependency hashes match both production failures. The 3.6.1 value is a lock label.
+Consumer 0dc429e2c7c0306e5ab8b3ca4cc36d333a387037 with only the server cast from Ratchet #79
+https://github.com/ratchetphp/RFC6455/commit/29fb6a3337a229db640c1befdb5ed2bb0900f950
+Command vendor/bin/phpunit --filter testNoUpgradeRequested tests/unit/Handshake/ServerNegotiatorTest.php
+
+diff --git a/src/Handshake/ServerNegotiator.php b/src/Handshake/ServerNegotiator.php
+index 94f0549..656c7d9 100644
+--- a/src/Handshake/ServerNegotiator.php
++++ b/src/Handshake/ServerNegotiator.php
+@@ -79,7 +79,7 @@ class ServerNegotiator implements NegotiatorInterface {
+         $upgradeResponse = $response
+             ->withHeader('Connection'           , 'Upgrade')
+             ->withHeader('Upgrade'              , 'websocket')
+-            ->withHeader('Sec-WebSocket-Version', $this->getVersionNumber());
++            ->withHeader('Sec-WebSocket-Version', (string)$this->getVersionNumber());
+ 
+         if (count($this->_supportedSubProtocols) > 0) {
+             $upgradeResponse = $upgradeResponse->withHeader(
+
+| Composer could not detect the root package (ratchet/rfc6455) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Composer could not detect the root package (ratchet/rfc6455) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| ./composer.json is valid
+| Composer could not detect the root package (ratchet/rfc6455) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Loading composer repositories with package information
+| Updating dependencies
+| Lock file operations: 0 installs, 1 update, 0 removals
+|   - Upgrading guzzlehttp/psr7 (3.6.1 6f23394 => 3.6.1)
+| Writing lock file
+| Composer could not detect the root package (ratchet/rfc6455) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Installing dependencies from lock file (including require-dev)
+| Verifying lock file contents can be installed on current platform.
+| Package operations: 35 installs, 0 updates, 0 removals
+|   - Installing ralouphie/getallheaders (3.0.3): Extracting archive
+|   - Installing psr/http-message (2.0): Extracting archive
+|   - Installing psr/http-factory (1.1.0): Extracting archive
+|   - Installing guzzlehttp/psr7 (3.6.1): Extracting archive
+|   - Installing sebastian/version (3.0.2): Extracting archive
+|   - Installing sebastian/type (3.2.1): Extracting archive
+|   - Installing sebastian/resource-operations (3.0.4): Extracting archive
+|   - Installing sebastian/recursion-context (4.0.7): Extracting archive
+|   - Installing sebastian/object-reflector (2.0.4): Extracting archive
+|   - Installing sebastian/object-enumerator (4.0.4): Extracting archive
+|   - Installing sebastian/global-state (5.0.8): Extracting archive
+|   - Installing sebastian/exporter (4.0.9): Extracting archive
+|   - Installing sebastian/environment (5.1.5): Extracting archive
+|   - Installing sebastian/diff (4.0.6): Extracting archive
+|   - Installing sebastian/comparator (4.0.10): Extracting archive
+|   - Installing sebastian/code-unit (1.0.8): Extracting archive
+|   - Installing sebastian/cli-parser (1.0.2): Extracting archive
+|   - Installing phpunit/php-timer (5.0.3): Extracting archive
+|   - Installing phpunit/php-text-template (2.0.4): Extracting archive
+|   - Installing phpunit/php-invoker (3.1.1): Extracting archive
+|   - Installing phpunit/php-file-iterator (3.0.6): Extracting archive
+|   - Installing theseer/tokenizer (1.3.1): Extracting archive
+|   - Installing nikic/php-parser (v5.10.0): Extracting archive
+|   - Installing sebastian/lines-of-code (1.0.4): Extracting archive
+|   - Installing sebastian/complexity (2.0.3): Extracting archive
+|   - Installing sebastian/code-unit-reverse-lookup (2.0.3): Extracting archive
+|   - Installing phpunit/php-code-coverage (9.2.32): Extracting archive
+|   - Installing phar-io/version (3.2.1): Extracting archive
+|   - Installing phar-io/manifest (2.0.4): Extracting archive
+|   - Installing myclabs/deep-copy (1.14.0): Extracting archive
+|   - Installing doctrine/instantiator (2.2.0): Extracting archive
+|   - Installing phpunit/phpunit (9.6.39): Extracting archive
+|   - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+|   - Installing symfony/polyfill-php80 (v1.43.0): Extracting archive
+|   - Installing symfony/polyfill-php82 (v1.43.0): Extracting archive
+| Generating autoload files
+| 29 packages you are using are looking for funding.
+| Use the `composer fund` command to find out more!
+| Composer could not detect the root package (ratchet/rfc6455) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Checking platform requirements for packages in the vendor dir
+| ext-dom       20031129   success 
+| ext-filter    8.5.13     success 
+| ext-json      8.5.13     success 
+| ext-libxml    8.5.13     success 
+| ext-mbstring  8.5.13     success 
+| ext-phar      8.5.13     success 
+| ext-tokenizer 8.5.13     success 
+| ext-xmlwriter 8.5.13     success 
+| php           8.5.13     success 
+COMMITKIN_PACKAGE {"artifact":"afab8bb00afe3ba144d7702a479b5906216e75339d687f70a7c638164a1691bc","installed":"afab8bb00afe3ba144d7702a479b5906216e75339d687f70a7c638164a1691bc","selected_version":"3.6.1","dependencies":"bee626e18466082319ead61e8f809085108a0fa4269a28f38a8184ca2b415bb5"}
+COMMITKIN_TEST_START
+| PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+| 
+| .                                                                   1 / 1 (100%)
+| 
+| Time: 00:00.028, Memory: 6.00 MB
+| 
+| OK (1 test, 6 assertions)
+COMMITKIN_RESULTS {"passed":1,"failures":[]}
